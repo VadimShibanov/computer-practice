@@ -83,7 +83,7 @@ void printList(Node_ptr head) {
 int main()
 {
 	SetConsoleOutputCP(CP_UTF8);
-	setlocale(LC_CTYPE, "Russian");
+	//setlocale(LC_CTYPE, "Russian");
 
 	Node_ptr list = input(5);
 	printList(list);

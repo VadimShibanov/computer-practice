@@ -18,28 +18,6 @@ struct Toy {
     char category[20];
 };
 
-void printFile(fstream& f, int n) {
-    Toy t;
-    f.seekg(0);
-    cout
-        << left << setw(15) << "Название"
-        << left << setw(15) << "Артикул"
-        << left << setw(15) << "Цена"
-        << left << setw(15) << "Страна"
-        << left << setw(15) << "Категория" << endl;
-    cout << string(70, '-') << endl;
-
-    for (int i = 0; i < n; i++) {
-        f.read((char*)&t, sizeof(t));
-        cout 
-            << left << setw(15) << t.name
-            << left << setw(15) << t.article
-            << left << setw(15) << t.price
-            << left << setw(15) << t.country
-            << t.category << endl;
-    }
-}
-
 int createBinaryFile(const char* txtName, const char* binName) {
     ifstream in(txtName);
     ofstream out(binName, ios::binary);
@@ -69,6 +47,28 @@ int createBinaryFile(const char* txtName, const char* binName) {
     in.close();
     out.close();
     return count;
+}
+
+void printFile(fstream& f, int n) {
+    Toy t;
+    f.seekg(0);
+    cout
+        << left << setw(15) << "Название"
+        << left << setw(15) << "Артикул"
+        << left << setw(15) << "Цена"
+        << left << setw(15) << "Страна"
+        << left << setw(15) << "Категория" << endl;
+    cout << string(70, '-') << endl;
+
+    for (int i = 0; i < n; i++) {
+        f.read((char*)&t, sizeof(t));
+        cout 
+            << left << setw(15) << t.name
+            << left << setw(15) << t.article
+            << left << setw(15) << t.price
+            << left << setw(15) << t.country
+            << t.category << endl;
+    }
 }
 
 void sortByCountry(const char* binName, int n) {
